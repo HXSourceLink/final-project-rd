@@ -1,0 +1,128 @@
+/* =========================================
+   BASE STYLES (Mobile First)
+   ========================================= */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #dedede;
+    padding: 5px;
+    margin: 15px;
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 1.95em;
+}
+
+h2 {
+    text-align: center;
+}
+
+li {
+    margin-top: 20px;
+}
+
+/* 4. Target the 'grid' class from your HTML for Mobile View */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr; /* One column grid initially */
+    gap: 10px;                  /* 10px gap */
+}
+
+/* Treat the figure as the Card container */
+figure {
+    margin: 0;
+    border: 5px solid blue;
+    border-radius: 35px;     /* Rounded corners for mobile */
+    background-color: white; /* Light mode default */
+    color: black;            /* Light mode default */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;        /* Keeps the image tucked inside the rounded corners */
+}
+
+/* Make the image sit flush inside the figure */
+/* Make the image slightly smaller, centered, and with rounded corners */
+img {
+    width: 85%;                 /* Shrinks the image to 85% of the card's width */
+    max-width: 600px;           /* Keeps it from getting too large on big screens */
+    display: block; 
+    margin: 15px auto 5px auto; /* Centers the image and adds breathing room on top/bottom */
+    border-radius: 20px;        /* Adds the rounded borders to the image itself */
+    border: none; 
+}
+
+figcaption {
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    padding: 10px 0;
+    margin-top: 10px;           /* Adds a little space between the image and the line */
+    background-color: #f0f0f0;  /* A light gray background for separation */
+    border-top: 3px solid blue; /* Creates a solid border line above the text */
+    width: 100%;                /* Ensures the color block fills the bottom entirely */
+}
+
+/* =========================================
+   RESPONSIVE & ACCESSIBILITY INSTRUCTIONS 
+   ========================================= */
+
+/* 5. Tablet view */
+@media (min-width: 772px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr); /* 5a. Switches to 2 columns (parallel) */
+    }
+
+    figure {
+        border-radius: 50%; /* 5b. Circular shape */
+    }
+
+    figure:last-child {
+        grid-column: span 2; /* 5c. Last figure takes up both columns */
+    }
+}
+
+/* 6. Large screen view */
+/* 6. Large screen view */
+@media (min-width: 992px) {
+    /* Targets the 1st, 4th, and 7th items to take up both columns */
+    figure:nth-child(3n - 2) {
+        grid-column: span 2; 
+    }
+
+    /* Prevents the 9th (last) item from stretching, overriding the tablet rule */
+    figure:last-child {
+        grid-column: span 1; 
+    }
+
+    /* Keep the square corners */
+    figure {
+        border-radius: 0;    
+    }
+}
+
+/* 7. Prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto; /* 7a. Remove scroll behavior */
+    }
+}
+
+/* 8. Dark color scheme */
+@media (prefers-color-scheme: dark) {
+    figure {
+        background-color: #2a2a2a; /* 8a. Dark color background for the main card */
+        color: #fdfd96;            /* 8b. Lighter yellow-ish font */
+        border-color: black;       /* 8c. Black border */
+    }
+
+    /* Update the label block for dark mode */
+    figcaption {
+        background-color: #111111;   /* An even darker background for the label area */
+        border-top: 3px solid black; /* Changes the dividing line to black */
+    }
+}
